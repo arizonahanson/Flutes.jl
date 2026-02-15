@@ -73,3 +73,16 @@ Julia code uses utf8 math symbols that require font coverage:
 ⌀   inner bore diameter, mm
 𝑑   hole diameter, mm
 
+repository summary
+------------------
+- This project generates a parametric, three-part transverse flute (head/body/foot) for 3D printing.
+- A Julia optimizer computes hole diameters and positions from musical and physical constraints, then writes OpenSCAD parameter sets (`parameters.json`).
+- OpenSCAD builds the solids and PrusaSlicer generates final gcode through `make` targets (`optimize`, `models`, `previews`, `gcode`).
+- Environment variables are the primary interface for customization (scale, tuning, spacing, break point, output format).
+
+recommendations
+---------------
+- Pin and test on a specific Julia version in CI (README mentions 1.6, local tests resolved on 1.12) to avoid dependency drift.
+- Add a short "quickstart example" section with one concrete `make` command and environment override to reduce setup friction.
+- Add regression tests for flute geometry invariants (hole ordering, break-point spacing, positive lengths) in addition to the existing acoustics tests.
+- Consider documenting expected external tool versions (`openscad`, `prusa-slicer`) and common troubleshooting errors.
